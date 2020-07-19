@@ -1,0 +1,12 @@
+## Experimental Setup
+Albeit known to be stable in practice, it is well established that the LUP factorization attains a lower numerical precision than the SVD. As a result, it is imperative to compare the success rates of the LUP-rank-computer and ```numpy.linalg.matrix_rank``` on instances where the LUP factorization noticeably loses numerical precision over SVD. One such case is when the input matrix has a very wide spectrum of singular values i.e when the ratio of the largest singular value to the smallest singular value is quite big. In each run, matrices of a chosen rank are randomly generated (UAR) and are given to ```LUP_rank.rank_revealing_LUP``` and ```numpy.linalg.matrix_rank```. Their computed ranks are compared against the known rank of the input matrix to conclude a success/failure. 
+
+Two sets of experiments are carried out. For set A, the dimension of the matrices is fixed at 100x100, while for set B the dimension is kept at 1000x1000. 10 configurations are studied for each of the sets. Configuration i of set A and B is the same except for the matrix dimensions. For each of the configurations, the ratio of the largest singular value to the smallest singular value is varied from 1e5 all the way to 1e14, i.e the set {1e5, 1e6, 1e7, 1e8, 1e9, 1e10, 1e11, 1e12, 1e13, 1e14}. For any configuration i, 1000 runs are carried out and the success rate is computed for both of the algorithms. Within a run, the rank is randomly chosen such that 1 <= rank <= min(row, column) and a random matrix is generated with the corresponding rank using SVD.
+
+### The 100x100 case (Set A)
+![Results for 100x100 matrices](https://drive.google.com/uc?export=view&id=1ahSBMrhzfooca-np8kUI7TAwWFPEIhao)
+
+### The 1000x1000 case (Set B)
+![Results for 1000x1000 matrices](https://drive.google.com/uc?export=view&id=1K66LPnpvkrsxlP64ZGBw77pWGVcAxB52)
+
+For both of the algorithms, the width of the singular value spectrum, under which they give the correct rank, shrinks as the dimension of the matrices increases. The graphs provide further evidence that the SVD based ```numpy.linalg.matrix_rank``` should be preferred if the input matrix is known to have an extremely large singular value spectrum. However for real world cases it is unlikely to come across such large spectrum and so we believe that the LUP-rank-computer should be accurate.
